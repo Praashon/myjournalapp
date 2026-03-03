@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WritOn
+
+A private, deeply reflective digital journal utilizing AI to unearth patterns and provide insightful teachings.
+
+## Features
+- **Cinematic Apple-Level Design**: Cosmic dark minimal theme with Three.js particle backgrounds and glassmorphism.
+- **Tiptap Editor**: Rich-text editing with dedicated sections (Day, Work, Reflections, Stuck Moments).
+- **Voice Dictation**: Built-in speech-to-text with Web Speech API.
+- **AI Analysis**: Get powerful, unfiltered teachings and counter-questions on your entries via OpenAI API.
+- **Offline & Cloud**: Choose between 100% offline local storage via Dexie.js (IndexedDB) or Cloud Sync via Supabase.
+- **PWA Ready**: Works completely offline (if using local storage) and perfectly on desktop/mobile browsers.
+- **Analytics**: Beautiful Recharts mood tracking.
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies
+\`\`\`bash
+npm install
+\`\`\`
 
-```bash
+2. Run the development server
+\`\`\`bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. On your first open, choose Local Only or Setup Cloud Tracking. You can provide an OpenAI API key locally in Settings.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Next.js App Router**: Client components utilized for Dexie.js browser-based data.
+- **Zustand**: Local state management for configuration and API keys.
+- **Tailwind v4**: Next generation styling platform.
 
-## Learn More
+## PWA Note
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Wait 10-20 seconds on first load to allow the Service Worker to register to `public/sw.js`. You will then be able to install it offline.
